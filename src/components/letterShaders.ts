@@ -1,6 +1,6 @@
 // One fragment shader paints every letter of the name. A mask texture says which letter a pixel belongs to
-// (its red channel holds the letter's id), and each letter runs its own motion on its own clock, all in the
-// site's palette: ground, deep blue, electric blue, bright blue, ink white.
+// (its red channel holds the letter's id), and each letter runs its own motion on its own clock, all in a
+// subtle grey-to-white ramp.
 
 export const VERT = `
 attribute vec2 aPos;
@@ -26,12 +26,13 @@ float fbm(vec2 p) {
   return v;
 }
 
-const vec3 DEEP = vec3(0.051, 0.102, 0.290);
-const vec3 BLUE = vec3(0.200, 0.400, 1.000);
-const vec3 BRIGHT = vec3(0.435, 0.588, 1.000);
+// a quiet grey ramp with the faintest cool cast, ending in the site's ink white
+const vec3 DEEP = vec3(0.235, 0.243, 0.267);
+const vec3 BLUE = vec3(0.455, 0.467, 0.502);
+const vec3 BRIGHT = vec3(0.690, 0.702, 0.733);
 const vec3 INK = vec3(0.925, 0.933, 0.953);
 
-// dark to light through the palette; the darkest step is deep blue so letters always read on the ground
+// dark to light through the ramp; the darkest step is a mid-dark grey so letters always read on the ground
 vec3 ramp(float x) {
   x = clamp(x, 0.0, 1.0);
   if (x < 0.4) return mix(DEEP, BLUE, x / 0.4);
@@ -58,15 +59,13 @@ vec3 plasma(vec2 q, float t) {
   return ramp(0.5 + 0.5 * sin(v * 1.1));
 }
 
-vec3 glitch(vec2 q, float t, vec2 frag) {
+vec3 glitch(vec2 q, float t) {
   float step8 = floor(t * 7.0);
   float row = floor(q.y * 22.0);
-  float shift = (hash(vec2(row, step8)) - 0.5) * step(0.7, hash(vec2(row * 1.7, step8 + 3.0))) * 0.5;
+  float shift = (hash(vec2(row, step8)) - 0.5) * step(0.7, hash(vec2(row * 1.7, step8 + 3.0))) * 0.12;
   float s = fract((q.x + shift) * 4.0 + t * 0.35);
   vec3 c = ramp(0.25 + 0.75 * smoothstep(0.0, 1.0, s));
-  c *= 0.82 + 0.18 * step(1.0, mod(frag.y, 3.0));
-  float blk = step(0.93, hash(floor(q * vec2(6.0, 14.0)) + step8));
-  return mix(c, INK, blk);
+  return c;
 }
 
 vec3 ripples(vec2 q, float t) {
@@ -79,11 +78,11 @@ vec3 aurora(vec2 q, float t) {
   float v = fbm(vec2(q.x * 2.4 + t * 0.18, q.y * 0.5 - t * 0.05));
   float curtain = pow(v, 1.6) * (0.65 + 0.35 * sin(q.x * 9.0 + t * 0.9 + v * 4.0));
   float lift = smoothstep(-0.9, 0.9, q.y);
-  return mix(DEEP, ramp(0.3 + 0.9 * curtain), 0.35 + 0.65 * lift);
+  return mix(mix(DEEP, BLUE, 0.6), ramp(0.35 + 0.9 * curtain), 0.45 + 0.55 * lift);
 }
 
 vec3 stars(vec2 q, float t) {
-  vec3 c = mix(DEEP, BLUE, smoothstep(-1.0, 1.2, q.y + 0.3 * sin(q.x * 2.0 + t * 0.2)));
+  vec3 c = mix(BLUE, BRIGHT, smoothstep(-1.0, 1.2, q.y + 0.3 * sin(q.x * 2.0 + t * 0.2)));
   for (int l = 0; l < 3; l++) {
     float fl = float(l);
     vec2 g = q * (9.0 + fl * 7.0) + vec2(t * (0.3 + fl * 0.25), -t * 0.15);
@@ -115,7 +114,7 @@ void main() {
   if (id == 0) c = chrome(q, t);
   else if (id == 1) c = inkWater(q, t);
   else if (id == 2) c = plasma(q, t);
-  else if (id == 3) c = glitch(q, t, frag);
+  else if (id == 3) c = glitch(q, t);
   else if (id == 4) c = ripples(q, t);
   else if (id == 5) c = aurora(q, t);
   else if (id == 6) c = stars(q, t);

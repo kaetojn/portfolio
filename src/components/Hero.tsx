@@ -267,7 +267,7 @@ export function Hero() {
         </p>
         <a
           href="#work"
-          className="group inline-flex items-center gap-3 self-start text-sm text-muted transition-colors hover:text-ink sm:self-auto"
+          className="group hidden items-center gap-3 self-start sm:inline-flex text-sm text-muted transition-colors hover:text-ink sm:self-auto"
         >
           Selected work
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden className="transition-transform duration-300 ease-out-expo group-hover:translate-y-0.5">

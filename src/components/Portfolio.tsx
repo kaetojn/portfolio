@@ -111,7 +111,7 @@ export function Portfolio({ initialSlug = null }: { initialSlug?: string | null 
         </section>
 
         <footer className="border-t border-line px-5 pb-10 pt-20 sm:px-8 lg:px-12 lg:pt-28">
-          <p className="display max-w-[14ch] text-[clamp(3rem,8vw,7rem)] leading-[0.85]">
+          <p className="display max-w-[14ch] text-[clamp(3rem,7vw,6rem)] leading-[0.85]">
             Have an idea worth <span className="serif font-normal tracking-normal">building</span>?
           </p>
           <div className="mt-12 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">

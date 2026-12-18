@@ -35,7 +35,7 @@ A product-focused builder with a designer's taste: real-world ideas, shipped and
 
 - Name: Kaeto Ndu. Pitch: "Building the apps I wish existed."
 - Dark, near-black base with one electric blue accent (user-pinned).
-- Signature moments (user-pinned): name filled with a reel of project demos (video text mask) that stretches elastically under the cursor; hover index with a floating cursor preview; a pixel-storm transition when a project opens.
+- Signature moments (user-pinned): a live grey/white shader in each letter of the name, frozen at rest, playing and stretching elastically on hover (tap on phones); project tiles only, resting on a still frame until hovered; a calm blue pixel-block wipe only when opening a project from its tile; Email opens a compose window without showing the address.
 - Tone: sharp, product-focused, structured and premium like Apple, with editorial gallery calm and a playful edge.
 
 ## Evidence on Hand
