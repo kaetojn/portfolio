@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T16:15:00Z",
+  "title": "Design System: Kaeto Ndu",
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Screening Black", "canonical": "#07080b", "tonalRamp": ["#07080b", "#0e1016", "#1a1d26", "#2a2f3d", "#454b5b", "#6b7180", "#a4a9b5", "#eceef3"] },
+      "surface": { "role": "neutral", "displayName": "Frame Black", "canonical": "#0e1016", "tonalRamp": ["#07080b", "#0e1016", "#1a1d26", "#2a2f3d", "#454b5b", "#6b7180", "#a4a9b5", "#eceef3"] },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "rgb(255 255 255 / 0.09)", "tonalRamp": ["rgb(255 255 255 / 0.04)", "rgb(255 255 255 / 0.06)", "rgb(255 255 255 / 0.09)", "rgb(255 255 255 / 0.14)", "rgb(255 255 255 / 0.2)", "rgb(255 255 255 / 0.3)", "rgb(255 255 255 / 0.45)", "rgb(255 255 255 / 0.6)"] },
+      "ink": { "role": "neutral", "displayName": "Bone Ink", "canonical": "#eceef3", "tonalRamp": ["#1a1d26", "#2a2f3d", "#454b5b", "#6b7180", "#8d93a3", "#b4b8c3", "#d3d6de", "#eceef3"] },
+      "muted": { "role": "neutral", "displayName": "Ash", "canonical": "#8d93a3", "tonalRamp": ["#1a1d26", "#2a2f3d", "#454b5b", "#6b7180", "#8d93a3", "#b4b8c3", "#d3d6de", "#eceef3"] },
+      "blue": { "role": "primary", "displayName": "Electric Blue", "canonical": "#3366ff", "tonalRamp": ["#07080b", "#0d1a4a", "#1a3bb3", "#1f3fb0", "#3366ff", "#4775ff", "#6f96ff", "#c8d6ff"] },
+      "blue-bright": { "role": "primary", "displayName": "Lit Blue", "canonical": "#6f96ff", "tonalRamp": ["#0d1a4a", "#1a3bb3", "#3366ff", "#4775ff", "#6f96ff", "#93b0ff", "#c8d6ff", "#eef2ff"] },
+      "name-deep": { "role": "neutral", "displayName": "Graphite (name ramp)", "canonical": "#3c3e44", "tonalRamp": ["#3c3e44", "#585b62", "#74777f", "#92959d", "#b0b3bb", "#c7cad1", "#dcdee4", "#eceef3"] },
+      "name-mid": { "role": "neutral", "displayName": "Pewter (name ramp)", "canonical": "#74777f", "tonalRamp": ["#3c3e44", "#585b62", "#74777f", "#92959d", "#b0b3bb", "#c7cad1", "#dcdee4", "#eceef3"] },
+      "name-bright": { "role": "neutral", "displayName": "Silver (name ramp)", "canonical": "#b0b3bb", "tonalRamp": ["#3c3e44", "#585b62", "#74777f", "#92959d", "#b0b3bb", "#c7cad1", "#dcdee4", "#eceef3"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Footer statement and open project title; the hero name uses the same face drawn into a canvas, sized to fill the width." },
+      "headline": { "displayName": "Headline", "purpose": "Tile project names, Next project, Selected work heading." },
+      "title": { "displayName": "Title", "purpose": "The pitch line under the name." },
+      "body": { "displayName": "Body", "purpose": "Blurbs and notes; UI text at 0.875rem." },
+      "accent": { "displayName": "Serif accent", "purpose": "One italic word per line and the project kind; never coloured." },
+      "label": { "displayName": "Label", "purpose": "Stack data and the ESC key hint only." }
+    },
+    "shadows": [
+      { "name": "frame-lift", "value": "0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 60px -24px rgb(0 0 0 / 0.8), 0 8px 20px -12px rgb(0 0 0 / 0.6)", "purpose": "Every video frame (tiles and project stage)." },
+      { "name": "blue-glow", "value": "0 10px 30px -10px rgb(51 102 255 / 0.7)", "purpose": "The Live site button only." },
+      { "name": "glass", "value": "background: rgb(7 8 11 / 0.62); backdrop-filter: blur(18px) saturate(160%)", "purpose": "Bars that content scrolls beneath; solid ground under reduced transparency." },
+      { "name": "focus-ring", "value": "outline: 2px solid #6f96ff; outline-offset: 3px; border-radius: 4px", "purpose": "Global :focus-visible." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Default easing for hovers, cues and cross-fades." },
+      { "name": "spring-settle", "value": "spring, bounce 0, 0.8-0.9s", "purpose": "Tile reveal on scroll (y 28px) and project view content rise (y 18px, staggered 0.06s)." },
+      { "name": "name-stretch", "value": "power3.out 0.35s to sy 1+0.2k, sx 1-0.07k", "purpose": "Letters near the cursor stretch." },
+      { "name": "name-release", "value": "elastic.out(1, 0.28) 1.3s", "purpose": "Letters spring back; the only elastic motion in the system." },
+      { "name": "pixel-wipe", "value": "0.78s, covered at ~0.35s", "purpose": "Opening a project from its tile only." },
+      { "name": "cross-fade", "value": "in 0.28s expo, out 0.22s", "purpose": "Next project and Close." },
+      { "name": "press", "value": "scale 0.97 (buttons), 0.985 (tile frame)", "purpose": "Active state feedback." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "name-one-line", "value": "content width / viewport height > 1.15" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Live site: the one blue action in the project view.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Live site <svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M3 9 9 3M4 3h5v5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; border-radius: 9999px; background: #3366ff; color: #fff; padding: 12px 24px; font: 500 0.875rem/1.25 Geist, system-ui, sans-serif; text-decoration: none; box-shadow: 0 10px 30px -10px rgb(51 102 255 / 0.7); transition: background-color 150ms, transform 150ms; } .ds-btn-primary:hover { background: #4775ff; } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid #6f96ff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "GitHub and Close: hairline pill, blue only on hover.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\">Close <kbd class=\"ds-kbd\">ESC</kbd></button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; border-radius: 9999px; border: 1px solid rgb(255 255 255 / 0.09); background: transparent; color: #eceef3; padding: 8px 16px; font: 400 0.875rem/1.25 Geist, system-ui, sans-serif; cursor: pointer; transition: border-color 150ms, transform 150ms; } .ds-btn-ghost:hover { border-color: rgb(111 150 255 / 0.5); } .ds-btn-ghost:active { transform: scale(0.97); } .ds-btn-ghost:focus-visible { outline: 2px solid #6f96ff; outline-offset: 3px; } .ds-kbd { font: 10px 'Geist Mono', ui-monospace, monospace; color: #8d93a3; }"
+    },
+    {
+      "name": "Stack Chip",
+      "kind": "chip",
+      "refersTo": "chip-stack",
+      "description": "One technology in a project's stack.",
+      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip\">Next.js</li><li class=\"ds-chip\">Supabase</li><li class=\"ds-chip-off\">Code private</li></ul>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; } .ds-chip { border: 1px solid rgb(255 255 255 / 0.09); border-radius: 9999px; padding: 6px 12px; font: 0.75rem 'Geist Mono', ui-monospace, monospace; color: #8d93a3; } .ds-chip-off { border: 1px dashed rgb(255 255 255 / 0.09); border-radius: 9999px; padding: 6px 12px; font: 0.875rem Geist, system-ui, sans-serif; color: #8d93a3; }"
+    },
+    {
+      "name": "Project Tile",
+      "kind": "card",
+      "refersTo": "project-tile",
+      "description": "Whole-tile button: still demo frame, name with hover arrow, serif kind, mono stack line.",
+      "html": "<button class=\"ds-tile\" type=\"button\"><div class=\"ds-tile-frame\"><div class=\"ds-tile-media\"></div></div><div class=\"ds-tile-meta\"><h3 class=\"ds-tile-name\">Plan A <svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M3 9 9 3M4 3h5v5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg></h3><p class=\"ds-tile-kind\">Trip planner</p></div><p class=\"ds-tile-stack\">Next.js  ·  Supabase  ·  MCP</p></button>",
+      "css": ".ds-tile { display: flex; flex-direction: column; width: 100%; max-width: 560px; background: none; border: 0; padding: 0; text-align: left; color: #eceef3; cursor: pointer; } .ds-tile-frame { aspect-ratio: 16/10; overflow: hidden; border-radius: 18px; border: 1px solid rgb(255 255 255 / 0.09); background: #0e1016; box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 60px -24px rgb(0 0 0 / 0.8), 0 8px 20px -12px rgb(0 0 0 / 0.6); transition: border-color 500ms cubic-bezier(0.16,1,0.3,1), transform 500ms cubic-bezier(0.16,1,0.3,1); } .ds-tile-media { height: 100%; background: linear-gradient(160deg, #1a1d26, #0e1016); transition: transform 700ms cubic-bezier(0.16,1,0.3,1); } .ds-tile:hover .ds-tile-frame, .ds-tile:focus-visible .ds-tile-frame { border-color: rgb(111 150 255 / 0.45); } .ds-tile:hover .ds-tile-media { transform: scale(1.025); } .ds-tile:active .ds-tile-frame { transform: scale(0.985); } .ds-tile:focus-visible { outline: 2px solid #6f96ff; outline-offset: 3px; border-radius: 4px; } .ds-tile-meta { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; } .ds-tile-name { margin: 0; display: inline-flex; align-items: center; gap: 12px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-variation-settings: 'wdth' 75, 'opsz' 96; font-weight: 800; letter-spacing: -0.015em; font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1; } .ds-tile-name svg { opacity: 0; transform: translateX(-4px); transition: opacity 500ms cubic-bezier(0.16,1,0.3,1), transform 500ms cubic-bezier(0.16,1,0.3,1); } .ds-tile:hover .ds-tile-name svg, .ds-tile:focus-visible .ds-tile-name svg { opacity: 1; transform: none; } .ds-tile-kind { margin: 0; font: italic 400 1.125rem 'Instrument Serif', Georgia, serif; color: #8d93a3; } .ds-tile-stack { margin: 12px 0 0; font: 0.75rem 'Geist Mono', ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.06em; color: #8d93a3; white-space: pre; }"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "top-bar",
+      "description": "Fixed frosted bar: name left, contact links right.",
+      "html": "<nav class=\"ds-bar\"><a class=\"ds-bar-name\" href=\"#\">Kaeto Ndu</a><ul class=\"ds-bar-links\"><li><a href=\"#\">GitHub</a></li><li><a href=\"#\">LinkedIn</a></li><li><button type=\"button\">Email</button></li></ul></nav>",
+      "css": ".ds-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 48px; background: rgb(7 8 11 / 0.62); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); border-bottom: 1px solid rgb(255 255 255 / 0.09); font: 0.875rem Geist, system-ui, sans-serif; } .ds-bar-name { color: #eceef3; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; } .ds-bar-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; } .ds-bar-links a, .ds-bar-links button { color: #8d93a3; background: none; border: 0; padding: 0; font: inherit; text-decoration: none; cursor: pointer; transition: color 150ms; } .ds-bar-links a:hover, .ds-bar-links button:hover { color: #eceef3; } .ds-bar a:focus-visible, .ds-bar button:focus-visible { outline: 2px solid #6f96ff; outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Footer Statement",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Display statement with one serif word, then underlined contact links that light blue on hover.",
+      "html": "<div class=\"ds-foot\"><p class=\"ds-foot-line\">Have an idea worth <span class=\"ds-serif\">building</span>?</p><ul class=\"ds-foot-links\"><li><a href=\"#\">GitHub</a></li><li><a href=\"#\">LinkedIn</a></li></ul></div>",
+      "css": ".ds-foot { color: #eceef3; } .ds-foot-line { margin: 0; max-width: 14ch; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-variation-settings: 'wdth' 75, 'opsz' 96; font-weight: 800; letter-spacing: -0.015em; font-size: clamp(3rem, 7vw, 6rem); line-height: 0.85; } .ds-serif { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: normal; } .ds-foot-links { display: flex; gap: 32px; list-style: none; margin: 48px 0 0; padding: 0; font: 1.25rem Geist, system-ui, sans-serif; } .ds-foot-links a { color: #eceef3; text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.09); text-decoration-thickness: 1px; text-underline-offset: 0.3em; transition: color 150ms, text-decoration-color 150ms; } .ds-foot-links a:hover { color: #6f96ff; text-decoration-color: #6f96ff; } .ds-foot-links a:focus-visible { outline: 2px solid #6f96ff; outline-offset: 3px; border-radius: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Dimmed Screening Room",
+    "overview": "A near-black room where the work is the only lit thing. The name is an instrument: eight heavy condensed letters, each holding its own quiet grey motion, frozen at rest and waking under the cursor. Below it, large unequal project tiles rest on still frames and play only when hovered or focused. One electric blue is used strictly as light (focus, hover, the Live button, the pixel wipe), never as fill or decoration.\n\nDensity is low and the rhythm is gallery-like: generous gutters, big type, one sentence of copy where others would put a paragraph. Play is rationed to two moments, the name and the blue block wipe that opens a project from its tile. Everything else is critically damped and fast.",
+    "keyCharacteristics": [
+      "Near-black ground, bone-white ink, one electric blue as light.",
+      "The name is grey-to-white only; blue never enters it.",
+      "Bricolage Grotesque at extreme condensed display sizes; Instrument Serif italic for one word at a time.",
+      "Video in hairline-bordered frames with real shadow depth, still until engaged.",
+      "Springs with zero bounce, exponential ease-out; elastic only on the name."
+    ],
+    "rules": [
+      { "name": "The Blue Is Light Rule", "body": "Blue appears only where something is lit by attention: focus, hover, the primary action, the wipe. If a blue element has no state or action behind it, remove it.", "section": "colors" },
+      { "name": "The Grey Name Rule", "body": "The name's motions stay inside the grey-to-white ramp. Blue in the name was tried and rejected by the user as too strong.", "section": "colors" },
+      { "name": "The One Serif Word Rule", "body": "The serif italic marks one word or one short phrase per line. It never sets a whole sentence and never takes colour.", "section": "typography" },
+      { "name": "The Mono Is Data Rule", "body": "Geist Mono is reserved for stack lists and key hints. It is not a heading or eyebrow face.", "section": "typography" },
+      { "name": "The Frosted Bar Rule", "body": "Glass (`rgb(7 8 11 / 0.62)`, blur 18px, saturate 160%) is used only on bars that content scrolls beneath, and falls back to solid ground under reduced transparency.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** keep blue to focus, hover, the primary action and the wipe (The Blue Is Light Rule).",
+      "**Do** rest every video on its poster frame and play it only while hovered, focused, or open in the project view; never for reduced-motion visitors.",
+      "**Do** use spring transitions with bounce 0 (0.8-0.9s) and `cubic-bezier(0.16, 1, 0.3, 1)` for state changes.",
+      "**Do** put media in frames: 1px hairline, surface fill, frame lift shadow, 18-20px radius.",
+      "**Do** mark one word per line with Instrument Serif italic, uncoloured."
+    ],
+    "donts": [
+      "**Don't** put blue, or any hue, into the name's shaders.",
+      "**Don't** use elastic or bouncy easing anywhere but the name.",
+      "**Don't** play the pixel wipe for Next, Close or any click other than opening from a tile, and don't add sparks, glints or flashes to it.",
+      "**Don't** show the email address on the page or in the HTML.",
+      "**Don't** add a duplicate list or index of the projects alongside the tiles.",
+      "**Don't** add kickers, eyebrows or years above headings."
+    ]
+  }
+}
