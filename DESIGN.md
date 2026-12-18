@@ -9,6 +9,7 @@ colors:
   muted: "#8d93a3"
   blue: "#3366ff"
   blue-bright: "#6f96ff"
+  blue-hover: "#4775ff"
   name-deep: "#3c3e44"
   name-mid: "#74777f"
   name-bright: "#b0b3bb"
@@ -93,7 +94,7 @@ components:
 
 **Creative North Star: "The Dimmed Screening Room"**
 
-A near-black room where the work is the only lit thing. The name is an instrument: eight heavy condensed letters, each holding its own quiet grey motion, frozen at rest and waking under the cursor. Below it, large unequal project tiles rest on still frames and play only when hovered or focused. One electric blue is used strictly as light (focus, hover, the Live button, the pixel wipe), never as fill or decoration.
+A near-black room where the work is the only lit thing. The name is an instrument: eight heavy condensed letters, each holding its own quiet grey motion, frozen at rest and waking under the cursor. Below it, five equal project tiles rest on still frames and play only when hovered or focused. One electric blue is used strictly as light (focus, hover, the Live button, the pixel wipe), never as fill or decoration.
 
 Density is low and the rhythm is gallery-like: generous gutters, big type, one sentence of copy where others would put a paragraph. Play is rationed to two moments, the name and the blue block wipe that opens a project from its tile. Everything else is critically damped and fast.
 
@@ -120,7 +121,7 @@ A dark, cool-neutral palette with a single saturated blue held back for light an
 - **Ash** (`muted`): secondary text, project kind, stack data, nav links at rest.
 
 ### The Name Ramp
-- **Graphite / Pewter / Silver / Bone** (`name-deep`, `name-mid`, `name-bright`, then `ink`): the only colours the letter shaders may use. The darkest step stays mid-dark so every letter reads on the ground even on its darkest frame.
+- **Graphite / Pewter / Silver / Bone** (`name-deep`, `name-mid`, `name-bright`, then `ink`): the only colours the letter shaders may use. The darkest step stays mid-dark so every letter reads on the ground even on its darkest frame. The whole name is drawn at 55% opacity so it stays quiet against the ground.
 
 ### Named Rules
 **The Blue Is Light Rule.** Blue appears only where something is lit by attention: focus, hover, the primary action, the wipe. If a blue element has no state or action behind it, remove it.
@@ -156,7 +157,7 @@ Full-bleed sections with side gutters of 20px, 32px from 640px, 48px from 1024px
 
 The hero is the name, then a bottom row with the pitch on the left and a quiet "Selected work" cue on the right (cue hidden on phones). The name sits on one line when the content area is wider than 1.15x the viewport height, otherwise as KAETO / NDU.
 
-Work tiles sit on a 12-column grid from 1024px with an unequal rhythm: 7+5, 5+7, then one full-width 21:9 tile. Small tiles stretch to their big partner's height so pair bottoms align. Gaps: 24px columns, 56px rows (80px at lg). Below 1024px tiles stack in one column. The project view puts the demo first (16:10, sized to fit the viewport height), then a 7/5 split of name and details.
+Work tiles are all the same size: a two-column grid from 768px, every frame 16:10, the fifth tile sitting in the left column. Gaps: 24px columns, 56px rows (80px at lg). Below 768px tiles stack in one column. The project view puts the demo first (16:10, sized to fit the viewport height), then a 7/5 split of name and details.
 
 ## Elevation & Depth
 
@@ -177,7 +178,7 @@ Soft, large radii on media (18px tiles, 20px project stage), full pills on every
 
 ### Buttons
 - **Shape:** full pill.
-- **Primary (Live site):** Electric Blue fill, white 0.875rem medium text, 12px 24px padding, blue glow; hover lifts to `#4775ff`; press scales to 0.97.
+- **Primary (Live site):** Electric Blue fill, white 0.875rem medium text, 12px 24px padding, blue glow; hover lifts to `blue-hover` (`#4775ff`); press scales to 0.97.
 - **Ghost (GitHub, Close):** transparent with hairline border, ink text; hover tints the border Lit Blue at 50%; press scales to 0.97.
 - **Unavailable:** dashed hairline, muted text, not interactive.
 

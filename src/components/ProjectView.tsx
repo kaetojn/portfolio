@@ -59,7 +59,7 @@ export function ProjectView({
           ref={closeRef}
           type="button"
           onClick={(e) => onClose(e.clientX || undefined, e.clientY || undefined)}
-          className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-ink transition-colors hover:border-[rgb(111_150_255/0.5)] active:scale-[0.97]"
+          className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-ink transition-colors hover:border-blue-bright/50 active:scale-[0.97]"
         >
           Close
           <kbd className="font-mono text-[10px] text-muted">ESC</kbd>
@@ -97,7 +97,7 @@ export function ProjectView({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white shadow-[0_10px_30px_-10px_rgb(51_102_255/0.7)] transition-[background-color,transform] hover:bg-[#4775ff] active:scale-[0.97]"
+                className="inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white shadow-[0_10px_30px_-10px_rgb(51_102_255/0.7)] transition-[background-color,transform] hover:bg-blue-hover active:scale-[0.97]"
               >
                 Live site <Arrow />
               </a>
@@ -106,7 +106,7 @@ export function ProjectView({
                   href={project.repoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm text-ink transition-[border-color,transform] hover:border-[rgb(111_150_255/0.5)] active:scale-[0.97]"
+                  className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-sm text-ink transition-[border-color,transform] hover:border-blue-bright/50 active:scale-[0.97]"
                 >
                   GitHub <Arrow />
                 </a>

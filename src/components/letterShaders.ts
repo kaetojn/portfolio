@@ -27,17 +27,18 @@ float fbm(vec2 p) {
 }
 
 // a quiet grey ramp with the faintest cool cast, ending in the site's ink white
-const vec3 DEEP = vec3(0.235, 0.243, 0.267);
-const vec3 BLUE = vec3(0.455, 0.467, 0.502);
-const vec3 BRIGHT = vec3(0.690, 0.702, 0.733);
+const vec3 DARK = vec3(0.235, 0.243, 0.267);
+const vec3 MID = vec3(0.455, 0.467, 0.502);
+const vec3 LIGHT = vec3(0.690, 0.702, 0.733);
 const vec3 INK = vec3(0.925, 0.933, 0.953);
+const float OPACITY = 0.55;
 
 // dark to light through the ramp; the darkest step is a mid-dark grey so letters always read on the ground
 vec3 ramp(float x) {
   x = clamp(x, 0.0, 1.0);
-  if (x < 0.4) return mix(DEEP, BLUE, x / 0.4);
-  if (x < 0.75) return mix(BLUE, BRIGHT, (x - 0.4) / 0.35);
-  return mix(BRIGHT, INK, (x - 0.75) / 0.25);
+  if (x < 0.4) return mix(DARK, MID, x / 0.4);
+  if (x < 0.75) return mix(MID, LIGHT, (x - 0.4) / 0.35);
+  return mix(LIGHT, INK, (x - 0.75) / 0.25);
 }
 
 vec3 chrome(vec2 q, float t) {
@@ -51,7 +52,7 @@ vec3 inkWater(vec2 q, float t) {
   vec2 w = q * 1.8;
   w += vec2(fbm(w + t * 0.16), fbm(w + 3.1 - t * 0.13)) * 1.6;
   float v = fbm(w + t * 0.05);
-  return mix(INK, mix(BLUE, DEEP, smoothstep(0.55, 0.8, v)), smoothstep(0.38, 0.6, v));
+  return mix(INK, mix(MID, DARK, smoothstep(0.55, 0.8, v)), smoothstep(0.38, 0.6, v));
 }
 
 vec3 plasma(vec2 q, float t) {
@@ -78,11 +79,11 @@ vec3 aurora(vec2 q, float t) {
   float v = fbm(vec2(q.x * 2.4 + t * 0.18, q.y * 0.5 - t * 0.05));
   float curtain = pow(v, 1.6) * (0.65 + 0.35 * sin(q.x * 9.0 + t * 0.9 + v * 4.0));
   float lift = smoothstep(-0.9, 0.9, q.y);
-  return mix(mix(DEEP, BLUE, 0.6), ramp(0.35 + 0.9 * curtain), 0.45 + 0.55 * lift);
+  return mix(mix(DARK, MID, 0.6), ramp(0.35 + 0.9 * curtain), 0.45 + 0.55 * lift);
 }
 
 vec3 stars(vec2 q, float t) {
-  vec3 c = mix(BLUE, BRIGHT, smoothstep(-1.0, 1.2, q.y + 0.3 * sin(q.x * 2.0 + t * 0.2)));
+  vec3 c = mix(MID, LIGHT, smoothstep(-1.0, 1.2, q.y + 0.3 * sin(q.x * 2.0 + t * 0.2)));
   for (int l = 0; l < 3; l++) {
     float fl = float(l);
     vec2 g = q * (9.0 + fl * 7.0) + vec2(t * (0.3 + fl * 0.25), -t * 0.15);
@@ -119,6 +120,8 @@ void main() {
   else if (id == 5) c = aurora(q, t);
   else if (id == 6) c = stars(q, t);
   else c = warp(q, t);
-  gl_FragColor = vec4(c * m.a, m.a);
+  // held back so the name stays quiet against the ground
+  float a = m.a * OPACITY;
+  gl_FragColor = vec4(c * a, a);
 }
 `;

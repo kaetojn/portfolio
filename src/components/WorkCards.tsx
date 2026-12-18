@@ -5,21 +5,16 @@ import { motion, useReducedMotion } from "motion/react";
 import { projects, type Project } from "@/data/projects";
 import { DemoVideo } from "./DemoVideo";
 
-// unequal rhythm on wide screens: big + small, small + big, then one full-width
-const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7", "lg:col-span-12"];
-// the small cards stretch at lg to match their big partner's height, so each pair's bottoms line up
-const FRAME = ["aspect-[16/10]", "aspect-[4/3.4] lg:aspect-auto lg:flex-1", "aspect-[4/3.4] lg:aspect-auto lg:flex-1", "aspect-[16/10]", "aspect-[21/9]"];
-
 export function WorkCards({ onOpen }: { onOpen: (p: Project, x: number, y: number) => void }) {
   const reduce = useReducedMotion();
   // tiles rest on a still frame; a tile's demo plays only while it's hovered or focused
   const [live, setLive] = useState<string | null>(null);
   return (
-    <ul className="grid grid-cols-1 gap-x-6 gap-y-14 lg:grid-cols-12 lg:gap-y-20">
-      {projects.map((p, i) => (
+    <ul className="grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-2 lg:gap-y-20">
+      {projects.map((p) => (
         <motion.li
           key={p.slug}
-          className={`${SPANS[i % SPANS.length]} lg:flex`}
+          
           initial={reduce ? false : { opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
@@ -36,7 +31,7 @@ export function WorkCards({ onOpen }: { onOpen: (p: Project, x: number, y: numbe
             aria-label={`Open ${p.name}`}
           >
             <div
-              className={`frame relative overflow-hidden rounded-[18px] transition-[border-color,transform] duration-500 ease-out-expo group-hover:border-[rgb(111_150_255/0.45)] group-active:scale-[0.985] ${FRAME[i % FRAME.length]}`}
+              className={`frame relative overflow-hidden rounded-[18px] transition-[border-color,transform] duration-500 ease-out-expo group-hover:border-blue-bright/45 group-active:scale-[0.985] aspect-[16/10]`}
             >
               <div className="h-full w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.025]">
                 <DemoVideo slug={p.slug} active={live === p.slug} />

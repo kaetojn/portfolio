@@ -3,24 +3,23 @@
 :root {
   --ground: #07080b;
   --surface: #0e1016;
-  --raised: #141721;
   --line: rgb(255 255 255 / 0.09);
   --ink: #eceef3;
   --muted: #8d93a3;
   --blue: #3366ff;
   --blue-bright: #6f96ff;
-  --blue-deep: #1a3bb3;
+  --blue-hover: #4775ff;
 }
 
 @theme inline {
   --color-ground: var(--ground);
   --color-surface: var(--surface);
-  --color-raised: var(--raised);
   --color-line: var(--line);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-blue: var(--blue);
   --color-blue-bright: var(--blue-bright);
+  --color-blue-hover: var(--blue-hover);
   --font-sans: var(--font-geist);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-bricolage);
